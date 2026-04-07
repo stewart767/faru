@@ -1,14 +1,9 @@
 <IfModule mod_rewrite.c>
-    RewriteEngine On
-
-    # If someone browses to /public/... directly, remove /public from the URL.
-    RewriteRule ^(.*)$ ../$1 [L,R=301]
-
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
-    # Existing Laravel front controller routing (kept for safety if redirect is bypassed).
+    RewriteEngine On
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

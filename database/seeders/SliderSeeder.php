@@ -11,36 +11,30 @@ class SliderSeeder extends Seeder
     {
         $sliders = [
             [
-                'title' => 'Excellence in Mining Operations',
-                'subtitle' => 'Sustainable & Efficient Extraction. Leveraging advanced technology for safe and responsible mining across rich mineral zones.',
-                'link_text' => 'Discover More',
-                'link_url' => '/about',
-                'image' => 'placeholder.jpg',
+                'title' => 'Mining With Precision',
+                'subtitle' => 'Modern equipment and skilled operators for dependable output.',
+                'image' => null,
                 'is_active' => true,
-                'order' => 1
+                'sort_order' => 1,
             ],
             [
-                'title' => 'Building The Future',
-                'subtitle' => 'Robust Construction Solutions. Delivering world-class infrastructure and commercial construction projects with uncompromised quality.',
-                'link_text' => 'Our Projects',
-                'link_url' => '/projects',
-                'image' => 'placeholder.jpg',
+                'title' => 'Infrastructure That Lasts',
+                'subtitle' => 'We deliver roads, civil works, and industrial construction on time.',
+                'image' => null,
                 'is_active' => true,
-                'order' => 2
+                'sort_order' => 2,
             ],
             [
-                'title' => 'Safety First, Always',
-                'subtitle' => 'Commitment to our Workforce. We maintain the highest safety standards in the industry to protect our most valuable asset.',
-                'link_text' => 'Our Mission',
-                'link_url' => '/about',
-                'image' => 'placeholder.jpg',
+                'title' => 'Your Trusted Project Partner',
+                'subtitle' => 'Safe, efficient, and quality-focused delivery across Tanzania.',
+                'image' => null,
                 'is_active' => true,
-                'order' => 3
-            ]
+                'sort_order' => 3,
+            ],
         ];
 
         foreach ($sliders as $slider) {
-            Slider::firstOrCreate(
+            Slider::updateOrCreate(
                 ['title' => $slider['title']],
                 $slider
             );

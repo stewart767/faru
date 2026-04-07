@@ -2,66 +2,60 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Service;
+use App\Models\GalleryImage;
+use App\Models\Job;
 use App\Models\Project;
-use App\Models\Setting;
-use App\Models\Message;
+use App\Models\Service;
 use App\Models\Slider;
-use App\Models\Page;
-use App\Models\About;
-use Illuminate\Http\Request;
 
 class FrontendController extends Controller
 {
-    public function index()
+    public function home()
     {
-        $sliders = Slider::where('is_active', true)->orderBy('order', 'asc')->get();
-        $services = Service::where('status', true)->take(6)->get();
-        $projects = Project::orderBy('date_completed', 'desc')->take(6)->get();
-        $about = About::query()->first();
+        return view('pages.home', [
+            'sliders' => Slider::where('is_active', true)->orderBy('sort_order')->latest()->take(5)->get(),
+            'services' => Service::latest()->take(4)->get(),
+            'projects' => Project::latest()->take(6)->get(),
+        ]);
+    }
 
-        return view('frontend.home', compact('sliders', 'services', 'projects', 'about'));
+    public function about()
+    {
+        return view('pages.about');
     }
 
     public function services()
     {
-        $services = Service::where('status', true)->get();
-        return view('frontend.services', compact('services'));
+        return view('pages.services', [
+            'services' => Service::latest()->get(),
+        ]);
     }
 
     public function projects()
     {
-        $projects = Project::orderBy('date_completed', 'desc')->get();
-        return view('frontend.projects', compact('projects'));
+        return view('pages.projects', [
+            'projects' => Project::latest()->get(),
+            'galleryImages' => GalleryImage::latest()->get(),
+        ]);
     }
 
-    public function showProject(Project $project)
+    public function project(Project $project)
     {
-        return view('frontend.project_show', compact('project'));
+        return view('pages.project-details', [
+            'project' => $project,
+            'relatedProjects' => Project::where('id', '!=', $project->id)->latest()->take(3)->get(),
+        ]);
+    }
+
+    public function careers()
+    {
+        return view('pages.careers', [
+            'jobs' => Job::whereDate('deadline', '>=', now()->toDateString())->latest()->get(),
+        ]);
     }
 
     public function contact()
     {
-        return view('frontend.contact');
-    }
-
-    public function submitContact(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'subject' => 'nullable|string|max:255',
-            'content' => 'required|string',
-        ]);
-
-        Message::create($request->all());
-
-        return redirect()->back()->with('success', 'Your message has been sent successfully!');
-    }
-
-    public function page($slug)
-    {
-        $page = Page::where('slug', $slug)->where('is_active', true)->firstOrFail();
-        return view('frontend.page', compact('page'));
+        return view('pages.contact');
     }
 }

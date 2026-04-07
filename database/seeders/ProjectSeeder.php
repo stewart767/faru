@@ -2,19 +2,45 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Project;
+use Illuminate\Database\Seeder;
 
 class ProjectSeeder extends Seeder
 {
     public function run(): void
     {
         $projects = [
-            ['title' => 'Alpha Gold Mine Expansion', 'description' => 'Massive operational expansion including deep shaft drilling, heavy machinery logistics, and structural reinforcement of the central processing facility.', 'location' => 'Nevada, USA', 'date_completed' => '2024-01-10', 'image' => 'https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?q=80&w=2000&auto=format&fit=crop'],
-            ['title' => 'Nexus Highway Bridge', 'description' => 'Complete end-to-end design and civil engineering of a 2-mile suspension bridge designed to support 100-ton industrial transport vehicles easily.', 'location' => 'Ontario, Canada', 'date_completed' => '2023-08-15', 'image' => 'https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?q=80&w=2000&auto=format&fit=crop'],
-            ['title' => 'Central Ore Processing Plant', 'description' => 'Earthworks, grading, and structural assembly of a state-of-the-art iron ore processing factory processing over 10,000 tons of material daily.', 'location' => 'Perth, Australia', 'date_completed' => '2022-11-20', 'image' => 'https://images.unsplash.com/photo-1533422902776-5bc31215bb4b?q=80&w=2000&auto=format&fit=crop']
+            [
+                'title' => 'Mwanza Quarry Expansion',
+                'description' => 'Expansion of quarry extraction zones and support infrastructure for higher output.',
+                'location' => 'Mwanza, Tanzania',
+                'image' => null,
+            ],
+            [
+                'title' => 'Dodoma Access Road Upgrade',
+                'description' => 'Construction and rehabilitation of key access roads for industrial transport.',
+                'location' => 'Dodoma, Tanzania',
+                'image' => null,
+            ],
+            [
+                'title' => 'Geita Site Earthworks',
+                'description' => 'Comprehensive earthworks including grading, drainage, and site stabilization.',
+                'location' => 'Geita, Tanzania',
+                'image' => null,
+            ],
+            [
+                'title' => 'Morogoro Plant Yard Development',
+                'description' => 'Development of heavy equipment staging and maintenance yard facilities.',
+                'location' => 'Morogoro, Tanzania',
+                'image' => null,
+            ],
         ];
-        
-        foreach($projects as $p) { Project::create($p); }
+
+        foreach ($projects as $project) {
+            Project::updateOrCreate(
+                ['title' => $project['title']],
+                $project
+            );
+        }
     }
 }

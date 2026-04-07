@@ -9,5 +9,11 @@ class Project extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'location', 'image', 'date_completed', 'licence'];
+    protected $fillable = [
+        'title',
+        'description',
+        'location',
+        'image',
+        'licence',
+    ];
 }

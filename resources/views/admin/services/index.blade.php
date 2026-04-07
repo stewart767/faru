@@ -1,42 +1,22 @@
-@extends('admin.layout')
-@section('header', 'Manage Services')
-@section('content')
-<div class="card p-4">
-    <div class="d-flex justify-content-between mb-4">
-        <h5 class="fw-bold text-dark">All Services</h5>
-        <a href="{{ route('admin.services.create') }}" class="btn btn-primary fw-bold"><i class="fa-solid fa-plus me-2"></i>New Service</a>
-    </div>
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Icon</th>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($services as $service)
-                <tr>
-                    <td class="text-warning fs-4">{!! $service->icon !!}</td>
-                    <td class="fw-bold">{{ $service->title }}</td>
-                    <td class="text-secondary">{{ \Illuminate\Support\Str::limit($service->description, 60) }}</td>
-                    <td>
-                        <a href="{{ route('admin.services.edit', $service) }}" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
-                        <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this service?');">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
-                        </form>
+<x-layouts.admin title="Services">
+    <a href="{{ route('admin.services.create') }}" class="mb-5 inline-flex rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-400">Add Service</a>
+    <div class="overflow-hidden rounded-2xl border border-white/10 bg-black/70">
+        <table class="w-full text-sm">
+            <tr class="text-left text-white/75">
+                <th class="px-4 py-3">Title</th><th class="px-4 py-3">Icon</th><th class="px-4 py-3">Action</th>
+            </tr>
+            @foreach($services as $service)
+                <tr class="border-t border-white/10">
+                    <td class="px-4 py-3">{{ $service->title }}</td>
+                    <td class="px-4 py-3">{{ $service->icon }}</td>
+                    <td class="space-x-3 px-4 py-3">
+                        <a href="{{ route('admin.services.edit',$service) }}" class="text-brand-300">Edit</a>
+                        <form class="inline" method="POST" action="{{ route('admin.services.destroy',$service) }}">@csrf @method('DELETE')<button class="text-red-300">Delete</button></form>
                     </td>
                 </tr>
-                @empty
-                <tr>
-                    <td colspan="4" class="text-center py-4 text-muted">No services found.</td>
-                </tr>
-                @endforelse
-            </tbody>
+            @endforeach
         </table>
     </div>
-</div>
-@endsection
+    <div class="mt-4">{{ $services->links() }}</div>
+</x-layouts.admin>
+

@@ -9,5 +9,9 @@ class Message extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'email', 'subject', 'content', 'read'];
+    protected $fillable = [
+        'name',
+        'email',
+        'message',
+    ];
 }
